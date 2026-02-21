@@ -276,7 +276,7 @@ export default function Home() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-zinc-50 to-white py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl w-full bg-white/95 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-2xl border border-zinc-100">
         <div className="flex items-center gap-4 mb-4">
-          <img src="/tab-icon.png" alt="logo" className="h-10 w-10 sm:h-12 sm:w-12 object-contain rounded-md" />
+          <img src="/tab-icon.png" alt="logo" className="h-10 w-10 sm:h-12 sm:w-12 md:h-44 md:w-44 object-contain rounded-md" />
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900">Job Application Form</h1>
             <p className="text-xs text-zinc-500 mt-1">Initial screening form — please complete the required fields.</p>
