@@ -10,7 +10,7 @@ export async function POST(req) {
       const form = await req.formData();
       body = {};
       // simple string fields
-      const stringFields = ["formType","fullName","email","phone","targetRole","linkedin","submittedAt","applicantLegalName","previousStipend","expectedStipend","pastInternTenure","highlight","fresherPresence","fresherWorkHours","currentCTC","expectedCTC","totalCareerExp","githubLinks","experiencedPresence","experiencedWorkHours"];
+      const stringFields = ["formType","fullName","email","phone","targetRole","linkedin","experienceDomain","submittedAt","applicantLegalName","previousStipend","expectedStipend","pastInternTenure","highlight","fresherPresence","fresherWorkHours","currentCTC","expectedCTC","totalCareerExp","githubLinks","experiencedPresence","experiencedWorkHours","presenceConstraintsText","workHoursConstraintsText"];
       for (const f of stringFields) {
         const v = form.get(f);
         if (v !== null) body[f] = String(v);
@@ -65,6 +65,11 @@ export async function POST(req) {
     // Server-side validation
     const errors = {};
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!body.formType || !["fresher", "experienced"].includes(body.formType)) {
+      errors.formType = "Please select whether you have prior professional experience";
+    }
+
     if (!body.fullName || typeof body.fullName !== "string" || !body.fullName.trim()) {
       errors.fullName = "Full Name is required";
     } else if (!/^[A-Za-z]/.test(body.fullName.trim())) {
@@ -103,14 +108,23 @@ export async function POST(req) {
       if (!body.totalCareerExp || !String(body.totalCareerExp).trim()) {
         errors.totalCareerExp = "Total Career Experience is required";
       }
-      if (!body.resume || !body.resume.name) {
-        errors.resume = "Master Resume (PDF) is required";
-      }
       if (!body.experiencedPresence || !String(body.experiencedPresence).trim()) {
         errors.experiencedPresence = "Office presence selection is required";
+      } else if (String(body.experiencedPresence).trim() === "constraints") {
+        if (!body.presenceConstraintsText || !String(body.presenceConstraintsText).trim()) {
+          errors.experiencedPresenceDetails = "Please describe your constraints";
+        } else if (String(body.presenceConstraintsText).trim().length > 250) {
+          errors.experiencedPresenceDetails = "Maximum 250 characters allowed";
+        }
       }
       if (!body.experiencedWorkHours || !String(body.experiencedWorkHours).trim()) {
         errors.experiencedWorkHours = "Work hours selection is required";
+      } else if (String(body.experiencedWorkHours).trim() === "constraints") {
+        if (!body.workHoursConstraintsText || !String(body.workHoursConstraintsText).trim()) {
+          errors.experiencedWorkHoursDetails = "Please describe your constraints";
+        } else if (String(body.workHoursConstraintsText).trim().length > 250) {
+          errors.experiencedWorkHoursDetails = "Maximum 250 characters allowed";
+        }
       }
       // additional experienced required fields (title, work emails, CTCs, linkedin)
       if (!body.referenceCheck || !body.referenceCheck.reportingManager || !body.referenceCheck.reportingManager.title || !String(body.referenceCheck.reportingManager.title).trim()) {
@@ -131,33 +145,54 @@ export async function POST(req) {
       if (!body.expectedCTC || !String(body.expectedCTC).trim()) {
         errors.expectedCTC = "Expected CTC is required";
       }
-      if (!body.linkedin || !String(body.linkedin).trim()) {
-        errors.linkedin = "LinkedIn Link is required";
-      }
     }
 
     if (body.formType === "fresher") {
-      if (!body.linkedin || !String(body.linkedin).trim()) {
-        errors.linkedin = "LinkedIn Link is required for fresher";
+      if (!body.fresherPresence || !String(body.fresherPresence).trim()) {
+        errors.fresherPresence = "Office presence selection is required";
+      } else if (String(body.fresherPresence).trim() === "constraints") {
+        if (!body.presenceConstraintsText || !String(body.presenceConstraintsText).trim()) {
+          errors.fresherPresenceDetails = "Please describe your constraints";
+        } else if (String(body.presenceConstraintsText).trim().length > 250) {
+          errors.fresherPresenceDetails = "Maximum 250 characters allowed";
+        }
       }
-      if (!body.resume || !body.resume.name) {
-        errors.resume = "Master Resume (PDF) is required for fresher";
+      if (!body.fresherWorkHours || !String(body.fresherWorkHours).trim()) {
+        errors.fresherWorkHours = "Work hours selection is required";
+      } else if (String(body.fresherWorkHours).trim() === "constraints") {
+        if (!body.workHoursConstraintsText || !String(body.workHoursConstraintsText).trim()) {
+          errors.fresherWorkHoursDetails = "Please describe your constraints";
+        } else if (String(body.workHoursConstraintsText).trim().length > 250) {
+          errors.fresherWorkHoursDetails = "Maximum 250 characters allowed";
+        }
+      }
+    }
+
+    // Common requirements for all applicants
+    const linkedinRegex = /^(https?:\/\/)?([\w-]+\.)?linkedin\.com\/.+/i;
+    if (!body.linkedin || !String(body.linkedin).trim()) {
+      errors.linkedin = errors.linkedin || "LinkedIn Link is required";
+    } else if (!linkedinRegex.test(String(body.linkedin).trim())) {
+      errors.linkedin = errors.linkedin || "Enter a valid LinkedIn profile URL";
+    }
+
+    const RESUME_MAX_BYTES = 5 * 1024 * 1024;
+    if (!body.resume || !body.resume.name) {
+      errors.resume = errors.resume || "Master Resume (PDF) is required";
+    } else {
+      if (!/\.pdf$/i.test(body.resume.name)) {
+        errors.resume = errors.resume || "Only PDF files are accepted";
+      } else if (body.resume.data) {
+        const base64Length = String(body.resume.data).split(",").pop().length;
+        const approxBytes = Math.floor(base64Length * 0.75);
+        if (approxBytes > RESUME_MAX_BYTES) {
+          errors.resume = errors.resume || "File is too large — max 5 MB";
+        }
       }
     }
 
     if (Object.keys(errors).length) {
       return new Response(JSON.stringify({ error: "Validation failed", fieldErrors: errors }), { status: 400 });
-    }
-
-    // Duplicate check (email or phone)
-    const dupQuery = { $or: [] };
-    if (body.email) dupQuery.$or.push({ email: body.email });
-    if (body.phone) dupQuery.$or.push({ phone: body.phone });
-    if (dupQuery.$or.length) {
-      const existing = await col.findOne(dupQuery);
-      if (existing) {
-        return new Response(JSON.stringify({ error: "Email or phone already used", code: "DUPLICATE", existingId: String(existing._id) }), { status: 409 });
-      }
     }
 
     // Log whether resume/attachments binary data is present (helps debug missing resume)

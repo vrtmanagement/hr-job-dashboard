@@ -219,10 +219,7 @@ export default function ExperiencedForm(props) {
                 <label className="block text-sm font-medium text-zinc-700">List of AI frameworks, models implemented, or research links</label>
                 <textarea value={githubLinks} onChange={(e)=>setGithubLinks(e.target.value)} className="w-full border border-zinc-200 px-4 py-3 rounded-lg" rows={3} placeholder="e.g. frameworks, links, notes"></textarea>
               </div>
-              <div>
-                <FileInput label="Attach Proof / Assets (PDF)" onFileChange={setAttachments} />
-              </div>
-              {attachments && attachments.name && <p className="text-sm text-green-600 mt-1">Selected file: {attachments.name}</p>}
+              
             </div>
           </div>
 

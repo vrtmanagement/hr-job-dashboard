@@ -113,10 +113,7 @@ export default function FresherForm(props) {
               <label className="block text-sm font-medium text-zinc-700">Highlight your expertise and share portfolio links</label>
               <textarea value={highlight} onChange={(e)=>setHighlight(e.target.value)} className="w-full border border-zinc-200 px-4 py-3 rounded-lg transition focus:ring-2 focus:ring-indigo-500 focus:outline-none" rows={4} placeholder="Detail your impact..."></textarea>
             </div>
-            <div>
-              <FileInput label="Attach Proof / Assets (PDF)" onFileChange={setAttachments} />
-              {attachments && attachments.name && <p className="text-sm text-green-600 mt-1">Selected file: {attachments.name}</p>}
-            </div>
+            
           </div>
         </div>
 

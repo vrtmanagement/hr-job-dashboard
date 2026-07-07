@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fff7ed" stop-opacity="0.5"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cb1c1e" stroke-width="0.5" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#fade)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <ellipse cx="700" cy="80" rx="160" ry="100" fill="#cb1c1e" opacity="0.04"/>
+  <ellipse cx="60" cy="520" rx="140" ry="90" fill="#d93e42" opacity="0.05"/>
+</svg>
