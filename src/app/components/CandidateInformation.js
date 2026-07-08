@@ -121,6 +121,7 @@ export default function CandidateInformation(props) {
           </p>
         )}
       </div>
+      
     </div>
   );
 }
