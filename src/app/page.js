@@ -469,69 +469,48 @@ export default function Home() {
               className="relative overflow-hidden px-8 py-16 text-center sm:px-12 sm:py-20"
               style={{ backgroundImage: "url(/bg-hero.svg)", backgroundSize: "cover", backgroundPosition: "center" }}
             >
-              <div className="relative mx-auto max-w-lg">
+              <div className="relative mx-auto max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                  Now hiring — Hyderabad office
+                  Now Hiring — Hyderabad Office
                 </span>
-                <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.1]">
-                  Build your career with VRT
+                <h1 className="mt-6 whitespace-nowrap text-center text-[1.65rem] font-semibold tracking-tight text-white sm:text-4xl md:text-5xl md:leading-[1.1]">
+                  Build Your Career with VRT
                 </h1>
-                <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-white/80">
-                  Join a team that values growth, craft, and impact. Complete our screening form to apply for open roles at our Hyderabad office.
+                <p className="mx-auto mt-4 max-w-none text-center text-sm leading-relaxed text-white/80 sm:text-base">
+                  <span className="sm:whitespace-nowrap">
+                    We help entrepreneurs and SMBs build scalable, resilient, high-value companies.
+                  </span>
+                  <br className="hidden sm:inline" />
+                  <span className="sm:whitespace-nowrap">
+                    Our vision is to create lasting growth and measurable impact
+                  </span>
+                  {" "}
+                  <br className="hidden sm:inline" />
+                  <span className="sm:whitespace-nowrap">
+                    for every business we partner with.
+                  </span>
                 </p>
               </div>
             </div>
 
-            {/* Steps */}
             <div
               className="px-8 py-10 sm:px-12 sm:py-12"
               style={{ backgroundImage: "url(/bg-pattern.svg)", backgroundSize: "220px 220px" }}
             >
-              <div className="text-center">
-                <p className="text-xs font-semibold text-[#cb1c1e]">How it works</p>
-              </div>
-              <div className="mt-10 space-y-4">
-                {[
-                  { step: "1", title: "Register", desc: "Share your basic details and upload your resume", icon: "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 14a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7Z" },
-                  { step: "2", title: "Tell us about you", desc: "Experience level, availability, and preferences", icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z" },
-                  { step: "3", title: "Submit", desc: "We review applications and reach out to shortlisted candidates", icon: "M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" },
-                ].map((item, i) => {
-                  const staggerClass = ["stagger-1", "stagger-2", "stagger-3"][i] || "";
-                  return (
-                  <div
-                    key={item.step}
-                    className={`animate-fade-in-up ${staggerClass} group flex gap-4 rounded-2xl border border-[#E5E7EB] bg-[#FAFBFC] p-5 transition-all duration-200 hover:border-[#CBD5E1] hover:bg-white hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)]`}
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#cb1c1e] text-sm font-semibold text-white shadow-sm shadow-[#cb1c1e]/20">
-                      {item.step}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <svg className="h-4 w-4 text-[#cb1c1e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                          <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
-                        </svg>
-                        <p className="text-sm font-semibold text-[#111827]">{item.title}</p>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#6B7280]">{item.desc}</p>
-                    </div>
-                  </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-10 border-t border-[#F3F4F6] pt-8">
-                <div className="flex justify-center">
-                  <button
-                    onClick={() => { setShowForm(true); setType("fresher"); setCurrentStep(0); }}
-                    className="btn-premium inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
-                  >
-                    Start Application
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                    </svg>
-                  </button>
-                </div>
+              <p className="mx-auto max-w-lg text-center text-sm leading-relaxed text-[#6B7280] sm:text-base">
+                Ready to join us? Register your details and share your resume to explore career opportunities with VRT.
+              </p>
+              <div className="mt-8 flex justify-center">
+                <button
+                  onClick={() => { setShowForm(true); setType("fresher"); setCurrentStep(0); }}
+                  className="btn-premium inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+                >
+                  Start Application
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -546,7 +525,7 @@ export default function Home() {
               if (!activeStep) return null;
 
               return (
-                <div className="mx-auto flex w-full min-h-full max-w-[720px] flex-1 flex-col justify-start px-5 py-6 sm:max-w-[760px] sm:px-8 sm:py-10 md:py-12 lg:max-w-[800px] lg:py-14">
+                <div className="mx-auto flex w-full min-h-full max-w-[720px] flex-1 flex-col justify-start px-5 py-6 pb-10 sm:max-w-[760px] sm:px-8 sm:py-10 sm:pb-14 md:py-12 md:pb-16 lg:max-w-[800px] lg:py-14 lg:pb-20">
                   <div className="flex w-full flex-col gap-5 sm:gap-6 md:gap-7">
                     <FormStepIndicator steps={wizardSteps} currentStep={currentStep} />
 
@@ -857,7 +836,7 @@ export default function Home() {
                       </div>
                     )}
 
-                    <div className="flex flex-col-reverse gap-3 border-t border-[#F3F4F6] pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+                    <div className="mb-2 flex flex-col-reverse gap-3 border-t border-[#F3F4F6] pt-5 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
                       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
                         <button
                           type="button"

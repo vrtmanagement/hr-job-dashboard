@@ -1,9 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import FileInput from "./FileInput";
 import { FloatingInput, FloatingSelect } from "./FormFields";
 import { filterDigits, filterNameChars, isValidEmail, isValidLinkedIn, validateResumeFile } from "./validation";
+
+const PRESET_ROLE_OPTIONS = [
+  { value: "Full-Stack Developer", label: "Full-Stack Developer" },
+  { value: "Frontend Developer", label: "Frontend Developer" },
+  { value: "Backend Developer", label: "Backend Developer" },
+  { value: "Data Scientist", label: "Data Scientist" },
+  { value: "Digital Creative Designer", label: "Digital Creative Designer" },
+  { value: "B2B Content Marketer", label: "B2B Content Marketer" },
+  { value: "Chief of Staff", label: "Chief of Staff" },
+];
+
+const OTHER_OPTION = { value: "__other__", label: "Other" };
+const PRESET_VALUES = PRESET_ROLE_OPTIONS.map((o) => o.value);
 
 export default function CandidateInformation(props) {
   const {
@@ -18,14 +31,17 @@ export default function CandidateInformation(props) {
     setFieldError,
   } = props;
 
-  const targetRoleOptions = [
-    { value: "Full-Stack Developer", label: "Full-Stack Developer" },
-    { value: "Frontend Developer", label: "Frontend Developer" },
-    { value: "Backend Developer", label: "Backend Developer" },
-    { value: "Data Scientist", label: "Data Scientist" },
-    { value: "Content Writer", label: "Content Writer" },
-    { value: "Digital Marketing", label: "Digital Marketing" },
-  ];
+  const [selectingOther, setSelectingOther] = useState(
+    () => Boolean(targetRole && !PRESET_VALUES.includes(targetRole))
+  );
+
+  const selectValue = PRESET_VALUES.includes(targetRole)
+    ? targetRole
+    : selectingOther
+      ? OTHER_OPTION.value
+      : "";
+
+  const targetRoleOptions = [...PRESET_ROLE_OPTIONS, OTHER_OPTION];
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -43,13 +59,35 @@ export default function CandidateInformation(props) {
           id="targetRole"
           label="Target Role"
           required
-          value={targetRole}
-          onChange={(e) => { setTargetRole(e.target.value); clearFieldError("targetRole"); }}
+          value={selectValue}
+          onChange={(e) => {
+            const value = e.target.value;
+            if (value === OTHER_OPTION.value) {
+              setSelectingOther(true);
+              if (PRESET_VALUES.includes(targetRole)) setTargetRole("");
+              clearFieldError("targetRole");
+              return;
+            }
+            setSelectingOther(false);
+            setTargetRole(value);
+            clearFieldError("targetRole");
+          }}
           inputRef={targetRoleRef}
-          error={fieldErrors.targetRole}
+          error={selectingOther ? undefined : fieldErrors.targetRole}
           placeholder="Select a role..."
           options={targetRoleOptions}
         />
+        {selectingOther && (
+          <FloatingInput
+            id="targetRoleOther"
+            label="Enter your role"
+            required
+            value={targetRole}
+            onChange={(e) => { setTargetRole(e.target.value); clearFieldError("targetRole"); }}
+            error={fieldErrors.targetRole}
+            className="sm:col-span-2"
+          />
+        )}
         <FloatingInput
           id="email"
           label="Personal Email"
