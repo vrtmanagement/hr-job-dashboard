@@ -48,7 +48,7 @@ export function FloatingInput({
       />
       <label htmlFor={id} className={labelBase}>
         {label}
-        {required && <span className="ml-0.5 text-[#cb1c1e]">*</span>}
+        {required && <span className="ml-0.5 text-[#E11D2E]">*</span>}
       </label>
       <FieldError message={error} />
     </div>
@@ -154,7 +154,7 @@ export function FloatingSelect({
       </button>
       <label htmlFor={id} className={floated ? labelFloated : labelBase}>
         {label}
-        {required && <span className="ml-0.5 text-[#cb1c1e]">*</span>}
+        {required && <span className="ml-0.5 text-[#E11D2E]">*</span>}
       </label>
       <div className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -183,7 +183,7 @@ export function FloatingSelect({
                 onClick={() => selectValue(opt.value)}
                 className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors duration-100 ${
                   selected
-                    ? "bg-[#fef2f2] font-medium text-[#cb1c1e]"
+                    ? "bg-[#FFF1F2] font-medium text-[#E11D2E]"
                     : isHighlighted
                       ? "bg-[#F8FAFC] text-[#111827]"
                       : "text-[#111827]"
@@ -231,7 +231,7 @@ export function FloatingTextarea({
       />
       <label htmlFor={id} className={labelBase}>
         {label}
-        {required && <span className="ml-0.5 text-[#cb1c1e]">*</span>}
+        {required && <span className="ml-0.5 text-[#E11D2E]">*</span>}
       </label>
       <FieldError message={error} />
     </div>
@@ -242,7 +242,7 @@ export function StaticLabel({ children, required }) {
   return (
     <p className="mb-2 text-sm font-medium text-[#111827]">
       {children}
-      {required && <span className="ml-0.5 text-[#cb1c1e]">*</span>}
+      {required && <span className="ml-0.5 text-[#E11D2E]">*</span>}
     </p>
   );
 }

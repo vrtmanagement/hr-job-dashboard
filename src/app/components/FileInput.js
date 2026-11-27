@@ -36,18 +36,18 @@ export default function FileInput({ onFileChange, selectedFile }) {
       onDrop={onDrop}
       className={`group relative overflow-hidden rounded-xl border-2 border-dashed transition-all duration-300 ${
         isDragging
-          ? "upload-zone-drag border-[#cb1c1e] bg-[#fef2f2] shadow-lg shadow-[#cb1c1e]/10"
+          ? "upload-zone-drag border-[#E11D2E] bg-[#FFF1F2] shadow-lg shadow-[#E11D2E]/10"
           : selectedFile?.name
-            ? "border-[#cb1c1e]/40 bg-[#fef2f2]/50 hover:border-[#cb1c1e]/60"
-            : "border-[#E5E7EB] bg-[#F8FAFC] hover:border-[#cb1c1e]/40 hover:bg-[#fef2f2]/30"
+            ? "border-[#E11D2E]/40 bg-[#FFF1F2]/50 hover:border-[#E11D2E]/60"
+            : "border-[#E5E7EB] bg-[#F8FAFC] hover:border-[#E11D2E]/40 hover:bg-[#FFF1F2]/30"
       }`}
     >
       <label className="flex cursor-pointer items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 sm:h-11 sm:w-11 ${
             selectedFile?.name
-              ? "bg-[#cb1c1e] text-white shadow-md shadow-[#cb1c1e]/25"
-              : "bg-white text-[#cb1c1e] shadow-sm ring-1 ring-[#E5E7EB] group-hover:bg-[#cb1c1e] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#cb1c1e]/20"
+              ? "bg-[#E11D2E] text-white shadow-md shadow-[#E11D2E]/25"
+              : "bg-white text-[#E11D2E] shadow-sm ring-1 ring-[#E5E7EB] group-hover:bg-[#E11D2E] group-hover:text-white group-hover:shadow-md group-hover:shadow-[#E11D2E]/20"
           }`}
         >
           {selectedFile?.name ? (
@@ -68,7 +68,7 @@ export default function FileInput({ onFileChange, selectedFile }) {
           {selectedFile?.name ? (
             <>
               <p className="truncate text-sm font-semibold text-[#111827]">{selectedFile.name}</p>
-              <p className="mt-0.5 text-xs text-[#cb1c1e]">Click or drop to replace</p>
+              <p className="mt-0.5 text-xs text-[#E11D2E]">Click or drop to replace</p>
             </>
           ) : (
             <>
@@ -78,7 +78,7 @@ export default function FileInput({ onFileChange, selectedFile }) {
           )}
         </div>
 
-        <span className="shrink-0 cursor-pointer rounded-lg bg-[#cb1c1e] px-3.5 py-2 text-xs font-semibold text-white transition-all duration-200 group-hover:bg-[#a81618] sm:px-4">
+        <span className="shrink-0 cursor-pointer rounded-lg bg-[#E11D2E] px-3.5 py-2 text-xs font-semibold text-white transition-all duration-200 group-hover:bg-[#C01624] sm:px-4">
           Browse
         </span>
 
@@ -96,7 +96,7 @@ export default function FileInput({ onFileChange, selectedFile }) {
         <div className="px-6 pb-4">
           <div className="h-1 overflow-hidden rounded-full bg-[#E5E7EB]">
             <div
-              className="upload-progress-bar h-full rounded-full bg-[#cb1c1e]"
+              className="upload-progress-bar h-full rounded-full bg-[#E11D2E]"
               style={{ width: `${uploadProgress}%` }}
             />
           </div>

@@ -92,7 +92,7 @@ export default function PresenceSection(props) {
               maxLength={250}
               rows={4}
               placeholder="Describe your location or commute constraints in up to 250 characters"
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm text-[#111827] outline-none transition focus:ring-2 focus:ring-[#FECACA] ${presenceDetailsError ? "border-[#DC2626]" : "border-[#D1D5DB] focus:border-[#CB1C1E]"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm text-[#111827] outline-none transition focus:ring-2 focus:ring-[#FECACA] ${presenceDetailsError ? "border-[#DC2626]" : "border-[#D1D5DB] focus:border-[#E11D2E]"}`}
             />
             <div className="mt-2 flex items-center justify-between text-xs text-[#6B7280]">
               <span>Maximum 250 characters</span>
@@ -136,7 +136,7 @@ export default function PresenceSection(props) {
               maxLength={250}
               rows={4}
               placeholder="Describe your timing or day constraints in up to 250 characters"
-              className={`w-full rounded-xl border px-3 py-2.5 text-sm text-[#111827] outline-none transition focus:ring-2 focus:ring-[#FECACA] ${workHoursDetailsError ? "border-[#DC2626]" : "border-[#D1D5DB] focus:border-[#CB1C1E]"}`}
+              className={`w-full rounded-xl border px-3 py-2.5 text-sm text-[#111827] outline-none transition focus:ring-2 focus:ring-[#FECACA] ${workHoursDetailsError ? "border-[#DC2626]" : "border-[#D1D5DB] focus:border-[#E11D2E]"}`}
             />
             <div className="mt-2 flex items-center justify-between text-xs text-[#6B7280]">
               <span>Maximum 250 characters</span>

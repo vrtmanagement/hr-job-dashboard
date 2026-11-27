@@ -5,18 +5,15 @@ import FileInput from "./FileInput";
 import { FloatingInput, FloatingSelect } from "./FormFields";
 import { filterDigits, filterNameChars, isValidEmail, isValidLinkedIn, validateResumeFile } from "./validation";
 
-const PRESET_ROLE_OPTIONS = [
-  { value: "Full-Stack Developer", label: "Full-Stack Developer" },
-  { value: "Frontend Developer", label: "Frontend Developer" },
-  { value: "Backend Developer", label: "Backend Developer" },
-  { value: "Data Scientist", label: "Data Scientist" },
-  { value: "Digital Creative Designer", label: "Digital Creative Designer" },
-  { value: "B2B Content Marketer", label: "B2B Content Marketer" },
+const ROLE_OPTIONS = [
+  { value: "HR Intern", label: "HR Intern" },
   { value: "Chief of Staff", label: "Chief of Staff" },
+  { value: "B2B Marketing Intern", label: "B2B Marketing Intern" },
+  { value: "AI/ML Intern", label: "AI/ML Intern" },
 ];
 
-const OTHER_OPTION = { value: "__other__", label: "Other" };
-const PRESET_VALUES = PRESET_ROLE_OPTIONS.map((o) => o.value);
+const OTHER_OPTION = { value: "__other__", label: "Others" };
+const PRESET_VALUES = ROLE_OPTIONS.map((o) => o.value);
 
 export default function CandidateInformation(props) {
   const {
@@ -31,17 +28,20 @@ export default function CandidateInformation(props) {
     setFieldError,
   } = props;
 
+  const presetValues = PRESET_VALUES;
+  const presetRoleOptions = ROLE_OPTIONS;
+
   const [selectingOther, setSelectingOther] = useState(
-    () => Boolean(targetRole && !PRESET_VALUES.includes(targetRole))
+    () => Boolean(targetRole && !presetValues.includes(targetRole))
   );
 
-  const selectValue = PRESET_VALUES.includes(targetRole)
+  const selectValue = presetValues.includes(targetRole)
     ? targetRole
     : selectingOther
       ? OTHER_OPTION.value
       : "";
 
-  const targetRoleOptions = [...PRESET_ROLE_OPTIONS, OTHER_OPTION];
+  const targetRoleOptions = [...presetRoleOptions, OTHER_OPTION];
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -64,7 +64,7 @@ export default function CandidateInformation(props) {
             const value = e.target.value;
             if (value === OTHER_OPTION.value) {
               setSelectingOther(true);
-              if (PRESET_VALUES.includes(targetRole)) setTargetRole("");
+              if (presetValues.includes(targetRole)) setTargetRole("");
               clearFieldError("targetRole");
               return;
             }
@@ -139,7 +139,7 @@ export default function CandidateInformation(props) {
 
       <div>
         <p className="mb-2 text-sm font-medium text-[#111827]">
-          Resume (PDF only) <span className="text-[#cb1c1e]">*</span>
+          Resume (PDF only) <span className="text-[#E11D2E]">*</span>
         </p>
         <div ref={resumeWrapRef}>
           <FileInput

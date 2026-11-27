@@ -11,14 +11,14 @@ export default function RadioCardGroup({ name, value, onChange, options, error }
               key={opt.value}
               className={`group relative flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 transition-all duration-200 sm:p-4 ${
                 selected
-                  ? "border-[#cb1c1e] bg-[#fef2f2]/60 shadow-[0_0_0_3px_rgba(203,28,30,0.08)]"
+                  ? "border-[#E11D2E] bg-[#FFF1F2]/60 shadow-[0_0_0_3px_rgba(225,29,46,0.08)]"
                   : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1]"
               }`}
             >
               <span
                 className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 ${
                   selected
-                    ? "border-[#cb1c1e] bg-[#cb1c1e]"
+                    ? "border-[#E11D2E] bg-[#E11D2E]"
                     : "border-[#D1D5DB] bg-white group-hover:border-[#9CA3AF]"
                 }`}
               >

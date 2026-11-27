@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8FAFC;
+  --background: #F4F5F7;
   --foreground: #111827;
-  --primary: #cb1c1e;
-  --primary-hover: #a81618;
+  --primary: #E11D2E;
+  --primary-hover: #C01624;
+  --primary-soft: #FFF1F2;
   --text-secondary: #6B7280;
   --border: #E5E7EB;
   --card: #ffffff;
@@ -86,13 +87,9 @@ textarea:focus {
   100% { transform: scale(1.4); opacity: 0; }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
+@keyframes upload-fill {
+  from { width: 0%; }
+  to { width: 100%; }
 }
 
 .animate-fade-in-up {
@@ -122,8 +119,8 @@ textarea:focus {
 .stagger-5 { animation-delay: 0.25s; }
 
 .upload-zone-drag {
-  border-color: #cb1c1e;
-  background-color: #fef2f2;
+  border-color: #E11D2E;
+  background-color: #FFF1F2;
   transform: scale(1.01);
 }
 
@@ -131,54 +128,81 @@ textarea:focus {
   animation: upload-fill 0.6s ease-out forwards;
 }
 
-@keyframes upload-fill {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-
 .shadow-premium {
   box-shadow:
     0 1px 2px rgba(17, 24, 39, 0.04),
-    0 8px 24px rgba(17, 24, 39, 0.06),
-    0 24px 48px rgba(17, 24, 39, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 8px 24px rgba(17, 24, 39, 0.05);
 }
 
 .shadow-premium-lg {
   box-shadow:
-    0 2px 4px rgba(17, 24, 39, 0.04),
-    0 16px 40px rgba(17, 24, 39, 0.08),
-    0 40px 80px rgba(203, 28, 30, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 1px 2px rgba(17, 24, 39, 0.04),
+    0 12px 32px rgba(17, 24, 39, 0.06);
 }
 
 .btn-premium {
   position: relative;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%),
-    linear-gradient(180deg, #e6353a, #cb1c1e);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(180deg, #F43F4F, #E11D2E);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    0 2px 6px rgba(203, 28, 30, 0.25),
-    0 10px 24px rgba(203, 28, 30, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 2px rgba(17, 24, 39, 0.08),
+    0 8px 20px rgba(225, 29, 46, 0.28);
   transition: box-shadow 0.2s ease, transform 0.2s ease, background-image 0.2s ease;
 }
 
 .btn-premium:hover {
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 45%),
-    linear-gradient(180deg, #cb1c1e, #a81618);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(180deg, #E11D2E, #C01624);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    0 4px 10px rgba(203, 28, 30, 0.3),
-    0 14px 32px rgba(203, 28, 30, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 4px rgba(17, 24, 39, 0.1),
+    0 12px 28px rgba(225, 29, 46, 0.32);
 }
 
 .progress-fill-premium {
-  background-image: linear-gradient(90deg, #e6353a, #cb1c1e);
-  box-shadow: 0 0 8px rgba(203, 28, 30, 0.45);
+  background-image: linear-gradient(90deg, #F43F4F, #E11D2E);
 }
 
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.92); }
+}
+
+@keyframes line-grow {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-line-grow {
+  animation: line-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  transform-origin: center;
+}
+
+.hero-delay-1 { animation-delay: 0.08s; }
+.hero-delay-2 { animation-delay: 0.18s; }
+.hero-delay-3 { animation-delay: 0.28s; }
+.hero-delay-4 { animation-delay: 0.4s; }
+.hero-delay-5 { animation-delay: 0.52s; }
+.hero-delay-6 { animation-delay: 0.64s; }

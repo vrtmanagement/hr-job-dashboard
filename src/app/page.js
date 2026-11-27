@@ -11,7 +11,7 @@ import PageBackground from "./components/PageBackground";
 import FormStepIndicator, { getWizardSteps, getStepIndexForField } from "./components/FormStepIndicator";
 import { FloatingInput, FloatingTextarea, HelperText } from "./components/FormFields";
 import { sectionDivider, sectionDividerLine, sectionDividerDot } from "./components/formStyles";
-import { filterDigits, filterDecimalNumber, isValidEmail, isValidLinkedIn } from "./components/validation";
+import { filterDigits, filterDecimalNumber, filterDecimalOrNA, isValidEmail, isValidLinkedIn } from "./components/validation";
 
 const ERROR_ORDER = [
   "formType",
@@ -46,7 +46,10 @@ export default function Home() {
   const [targetRole, setTargetRole] = useState("");
   const [linkedin, setLinkedin] = useState("");
   const [experienceDomain, setExperienceDomain] = useState("");
-  const [resume, setResume] = useState(null);
+  const [fresherResume, setFresherResume] = useState(null);
+  const [experiencedResume, setExperiencedResume] = useState(null);
+  const resume = type === "experienced" ? experiencedResume : fresherResume;
+  const setResume = type === "experienced" ? setExperiencedResume : setFresherResume;
   const [attachments, setAttachments] = useState(null);
 
   const fullNameRef = useRef(null);
@@ -127,7 +130,7 @@ export default function Home() {
 
   const resetState = () => {
     setFullName(""); setEmail(""); setPhone(""); setTargetRole("");
-    setLinkedin(""); setResume(null); setAttachments(null);
+    setLinkedin(""); setFresherResume(null); setExperiencedResume(null); setAttachments(null);
     setAppLegalName(""); setPreviousStipend(""); setExpectedStipend("");
     setPastInternTenure(""); setHighlight("");
     setCurrentCTC(""); setExpectedCTC(""); setTotalCareerExp("");
@@ -415,105 +418,117 @@ export default function Home() {
   }
 
   return (
-    <div className={`relative ${showForm ? "flex h-[100dvh] flex-col overflow-hidden" : "min-h-screen"}`}>
+    <div className={`relative ${showForm ? "flex h-[100dvh] flex-col overflow-hidden" : "flex min-h-screen flex-col"}`}>
       <PageBackground variant={showForm ? "form" : "home"} />
 
-      {/* Header */}
-      <header className={`relative z-40 shrink-0 border-b border-[#E5E7EB]/80 bg-white/80 backdrop-blur-xl after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#cb1c1e]/25 after:to-transparent ${showForm ? "" : "sticky top-0"}`}>
-        <div className={`mx-auto flex w-full max-w-[720px] items-center justify-between gap-3 sm:max-w-[760px] sm:gap-4 lg:max-w-[800px] ${showForm ? "px-5 py-3 sm:px-8 sm:py-4" : "px-5 py-4 sm:px-8 sm:py-5"}`}>
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+      {/* Header — VRT left, VEGA right */}
+      <header className={`relative z-40 shrink-0 ${showForm ? "border-b border-[#E5E7EB]/90 bg-white" : "bg-transparent"}`}>
+        <div className={`mx-auto flex w-full max-w-5xl items-center justify-between gap-3 ${showForm ? "px-4 py-2.5 sm:px-8 sm:py-3" : "px-6 py-5 sm:px-8 sm:py-6"}`}>
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             {showForm && (
               <button
                 type="button"
                 onClick={() => { resetState(); setShowForm(false); }}
-                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#6B7280] transition-all duration-200 hover:border-[#fecaca] hover:text-[#cb1c1e] hover:shadow-sm sm:px-4"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm font-medium text-[#6B7280] transition-all duration-200 hover:border-[#FECACA] hover:bg-[#FFF1F2] hover:text-[#E11D2E] sm:px-3 sm:py-2"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M19 12H5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                   <path d="M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <span className="hidden sm:inline">Back to home</span>
+                <span className="hidden sm:inline">Back</span>
               </button>
             )}
-            {!showForm && (
-              <>
-                <img src="/tabicon.svg" alt="VRT logo" className="h-12 w-auto sm:h-16 md:h-[72px]" />
-                <div className="hidden h-10 w-px bg-[#E5E7EB] sm:block" />
-                <div className="hidden min-w-0 sm:block">
-                  <p className="text-sm font-semibold tracking-tight text-[#111827] sm:text-base">VRT Careers</p>
-                  <p className="text-xs text-[#6B7280]">Enterprise talent portal</p>
-                </div>
-              </>
-            )}
-            {showForm && (
-              <p className="truncate text-sm font-semibold tracking-tight text-[#111827] sm:text-base">
-                VRT Careers Application
-              </p>
-            )}
+            <img
+              src="/vrt-logo.png"
+              alt="VRT Management Group"
+              className={`w-auto object-contain ${showForm ? "h-9 sm:h-11" : "h-11 sm:h-14"}`}
+            />
           </div>
-          {showForm && (
-            <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[#fecaca] bg-[#fef2f2] px-3 py-1 text-xs font-medium text-[#cb1c1e] sm:inline-flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#cb1c1e]" />
-              In progress
-            </span>
-          )}
+          <div className="flex items-center gap-3">
+            {showForm && (
+              <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[#FECACA] bg-[#FFF1F2] px-3 py-1 text-xs font-medium text-[#E11D2E] sm:inline-flex">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E11D2E]" />
+                In progress
+              </span>
+            )}
+            <img
+              src="/vega-logo.png"
+              alt="VEGA — Visionary Entrepreneurs Growth Accelerator"
+              className={`w-auto object-contain ${showForm ? "h-8 sm:h-10" : "h-10 sm:h-12"}`}
+            />
+          </div>
         </div>
       </header>
 
-      <main ref={mainRef} className={`mx-auto w-full ${showForm ? "flex min-h-0 flex-1 flex-col overflow-y-auto" : "max-w-[800px] px-5 py-10 sm:px-8 sm:py-14"}`}>
+      <main ref={mainRef} className={`relative mx-auto w-full ${showForm ? "flex min-h-0 flex-1 flex-col overflow-y-auto" : "flex flex-1 flex-col"}`}>
         {!showForm ? (
-          /* Welcome Screen */
-          <div className="animate-fade-in-up shadow-premium-lg overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white">
-            {/* Hero */}
-            <div
-              className="relative overflow-hidden px-8 py-16 text-center sm:px-12 sm:py-20"
-              style={{ backgroundImage: "url(/bg-hero.svg)", backgroundSize: "cover", backgroundPosition: "center" }}
-            >
-              <div className="relative mx-auto max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                  Now Hiring — Hyderabad Office
+          /* Welcome — classic, dynamic careers landing */
+          <>
+            <section className="relative flex flex-1 flex-col items-center justify-center px-6 pb-16 pt-10 text-center sm:px-10 sm:pb-20 sm:pt-14">
+              <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center">
+                <span className="animate-hero-rise hero-delay-1 inline-flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-white/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#475569] backdrop-blur-sm sm:text-xs">
+                  <span className="animate-soft-pulse h-1.5 w-1.5 rounded-full bg-[#D31D24]" />
+                  Now Hiring · Hyderabad
                 </span>
-                <h1 className="mt-6 whitespace-nowrap text-center text-[1.65rem] font-semibold tracking-tight text-white sm:text-4xl md:text-5xl md:leading-[1.1]">
-                  Build Your Career with VRT
-                </h1>
-                <p className="mx-auto mt-4 max-w-none text-center text-sm leading-relaxed text-white/80 sm:text-base">
-                  <span className="sm:whitespace-nowrap">
-                    We help entrepreneurs and SMBs build scalable, resilient, high-value companies.
-                  </span>
-                  <br className="hidden sm:inline" />
-                  <span className="sm:whitespace-nowrap">
-                    Our vision is to create lasting growth and measurable impact
-                  </span>
-                  {" "}
-                  <br className="hidden sm:inline" />
-                  <span className="sm:whitespace-nowrap">
-                    for every business we partner with.
-                  </span>
-                </p>
-              </div>
-            </div>
 
-            <div
-              className="px-8 py-10 sm:px-12 sm:py-12"
-              style={{ backgroundImage: "url(/bg-pattern.svg)", backgroundSize: "220px 220px" }}
-            >
-              <p className="mx-auto max-w-lg text-center text-sm leading-relaxed text-[#6B7280] sm:text-base">
-                Ready to join us? Register your details and share your resume to explore career opportunities with VRT.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={() => { setShowForm(true); setType("fresher"); setCurrentStep(0); }}
-                  className="btn-premium inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
-                >
-                  Start Application
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                  </svg>
-                </button>
+                <h1 className="animate-hero-rise hero-delay-2 mt-8 text-[2.1rem] font-bold tracking-[-0.03em] text-[#0B1B32] sm:mt-10 sm:text-5xl sm:leading-[1.08] lg:text-[3.25rem]">
+                  Build Your Career with{" "}
+                  <span className="text-[#D31D24]">VRT</span>
+                </h1>
+
+                <p className="animate-hero-rise hero-delay-3 mt-5 max-w-2xl text-[15px] leading-relaxed text-[#475569] sm:mt-6 sm:text-lg sm:leading-relaxed">
+                  We help entrepreneurs and SMBs build scalable, resilient, high-value companies.
+                </p>
+
+                <div
+                  className="animate-line-grow mt-8 h-px w-16 bg-[#D31D24] sm:mt-9"
+                  aria-hidden="true"
+                />
+
+                <p className="animate-hero-rise hero-delay-4 mt-7 max-w-lg text-sm leading-relaxed text-[#64748B] sm:text-[15px]">
+                  Our vision is to create lasting growth and measurable impact for every business we partner with.
+                </p>
+
+                <div className="animate-hero-rise hero-delay-5 mt-10 sm:mt-12">
+                  <button
+                    type="button"
+                    onClick={() => { setShowForm(true); setType("fresher"); setCurrentStep(0); }}
+                    className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-[#D31D24] px-9 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_10px_28px_rgba(211,29,36,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B81820] hover:shadow-[0_1px_0_rgba(255,255,255,0.2)_inset,0_16px_36px_rgba(211,29,36,0.34)] active:translate-y-0 active:scale-[0.98]"
+                  >
+                    Start Application
+                    <svg
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
+            </section>
+
+            <footer className="relative mt-auto border-t border-[#E8EAED] bg-white/70 backdrop-blur-sm">
+              <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 py-8 text-center sm:flex-row sm:justify-between sm:gap-6 sm:py-9 sm:text-left">
+                <div className="flex items-center gap-4 sm:gap-5">
+                  <img src="/vrt-logo.png" alt="VRT" className="h-8 w-auto object-contain opacity-90 sm:h-9" />
+                  <span className="h-5 w-px bg-[#E5E7EB]" aria-hidden="true" />
+                  <img src="/vega-logo.png" alt="VEGA" className="h-7 w-auto object-contain opacity-90 sm:h-8" />
+                </div>
+                <div className="max-w-md sm:max-w-sm sm:text-right">
+                  <p className="text-xs leading-relaxed text-[#64748B] sm:text-[13px]">
+                    Your information is kept confidential and used only for VRT recruitment purposes.
+                  </p>
+                  <p className="mt-1.5 text-[11px] tracking-wide text-[#94A3B8]">
+                    © {new Date().getFullYear()} VRT Management Group
+                  </p>
+                </div>
+              </div>
+            </footer>
+          </>
         ) : (
           /* Application Form */
           <div className="flex min-h-0 flex-1 animate-fade-in-up">
@@ -578,13 +593,13 @@ export default function Home() {
                         subtitle={activeStep.subtitle}
                       >
                         <div className="space-y-4 sm:space-y-5">
+                          <HelperText>If you have no previous stipend or internship tenure, enter NA.</HelperText>
                           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                             <FloatingInput
                               id="previousStipend"
                               label="Previous Stipend (Monthly, ₹)"
                               value={previousStipend}
-                              onChange={(e) => setPreviousStipend(filterDecimalNumber(e.target.value))}
-                              inputMode="decimal"
+                              onChange={(e) => setPreviousStipend(filterDecimalOrNA(e.target.value))}
                             />
                             <FloatingInput
                               id="expectedStipend"
@@ -598,8 +613,7 @@ export default function Home() {
                             id="pastInternTenure"
                             label="Past Internship Tenure (Months)"
                             value={pastInternTenure}
-                            onChange={(e) => setPastInternTenure(filterDecimalNumber(e.target.value))}
-                            inputMode="decimal"
+                            onChange={(e) => setPastInternTenure(filterDecimalOrNA(e.target.value))}
                           />
                           <FloatingTextarea
                             id="highlight"
@@ -663,7 +677,7 @@ export default function Home() {
                           </div>
                           <FloatingTextarea
                             id="githubLinks"
-                            label="GitHub / Portfolio Links"
+                            label="GitHub / Portfolio Links (optional)"
                             value={githubLinks}
                             onChange={(e) => setGithubLinks(e.target.value)}
                             rows={2}

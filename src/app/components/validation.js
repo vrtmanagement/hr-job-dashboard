@@ -11,6 +11,13 @@ export function filterDecimalNumber(value) {
   return v;
 }
 
+/** Allows a decimal amount, or "NA" when the candidate has no prior value. */
+export function filterDecimalOrNA(value) {
+  const v = String(value || "");
+  if (/^n$/i.test(v) || /^na$/i.test(v)) return v.toUpperCase();
+  return filterDecimalNumber(v);
+}
+
 export function filterNameChars(value) {
   return (value || "").replace(/[^A-Za-z\s'.-]/g, "");
 }

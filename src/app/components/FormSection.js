@@ -7,7 +7,7 @@ export default function FormSection({ step, title, subtitle, children, className
     >
       <div className="flex items-start gap-3 border-b border-[#F3F4F6] bg-[#FAFBFC] px-5 py-3.5 sm:items-center sm:px-6 sm:py-4">
         {step && (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#cb1c1e] text-sm font-semibold text-white shadow-sm shadow-[#cb1c1e]/20">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E11D2E] text-sm font-semibold text-white shadow-sm shadow-[#E11D2E]/20">
             {step}
           </span>
         )}

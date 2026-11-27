@@ -4,7 +4,7 @@ export default function FormStepIndicator({ steps, currentStep }) {
   return (
     <div className="w-full shrink-0 animate-fade-in">
       <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
-        <p className="text-xs font-semibold text-[#cb1c1e]">
+        <p className="text-xs font-semibold text-[#E11D2E]">
           Step {currentStep + 1} of {steps.length}
         </p>
         <p className="truncate text-right text-xs font-medium text-[#6B7280] sm:text-sm">
@@ -66,7 +66,7 @@ export function getWizardSteps(type) {
       id: "references",
       title: "Reference Check",
       shortLabel: "References",
-      subtitle: "Reporting manager and HR contact (used only before final interview)",
+      subtitle: "Background Verification is done before giving the final interview and offer",
     });
   }
 

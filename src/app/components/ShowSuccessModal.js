@@ -12,9 +12,9 @@ export default function ShowSuccessModal({ showSuccess }) {
         aria-labelledby="success-title"
       >
         <div className="relative mx-auto mb-5 flex h-14 w-14 shrink-0 items-center justify-center sm:mb-6 sm:h-16 sm:w-16">
-          <div className="animate-success-ring absolute inset-0 rounded-full bg-[#cb1c1e]/20" />
-          <div className="animate-success-pop flex h-14 w-14 items-center justify-center rounded-full bg-[#fef2f2] ring-4 ring-[#fecaca] sm:h-16 sm:w-16">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-[#cb1c1e] sm:h-8 sm:w-8" aria-hidden="true">
+          <div className="animate-success-ring absolute inset-0 rounded-full bg-[#E11D2E]/20" />
+          <div className="animate-success-pop flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF1F2] ring-4 ring-[#fecaca] sm:h-16 sm:w-16">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-[#E11D2E] sm:h-8 sm:w-8" aria-hidden="true">
               <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" fill="none" />
             </svg>

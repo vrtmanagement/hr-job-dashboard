@@ -13,7 +13,7 @@ export default function Toasts({ toasts }) {
               ? "bg-[#059669]"
               : t.type === "error"
                 ? "bg-[#DC2626]"
-                : "bg-[#cb1c1e]"
+                : "bg-[#E11D2E]"
           }`}
         >
           <div className="flex items-start gap-3">
