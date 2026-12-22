@@ -155,6 +155,9 @@ export async function POST(req) {
     }
 
     if (body.formType === "fresher") {
+      if (!body.expectedStipend || !String(body.expectedStipend).trim()) {
+        errors.expectedStipend = "Expected Stipend is required";
+      }
       if (!body.fresherPresence || !String(body.fresherPresence).trim()) {
         errors.fresherPresence = "Office presence selection is required";
       } else if (String(body.fresherPresence).trim() === "constraints") {

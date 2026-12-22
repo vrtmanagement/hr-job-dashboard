@@ -17,7 +17,7 @@ const ERROR_ORDER = [
   "formType",
   "reportingManager", "reportingManagerDirectPhone", "reportingManagerTitle", "reportingManagerWorkEmail",
   "hrDept", "hrDeptPhone", "hrDeptTitle", "hrDeptEmail",
-  "fullName", "email", "phone", "targetRole",
+  "fullName", "email", "phone", "targetRole", "expectedStipend",
   "currentCTC", "expectedCTC", "totalCareerExp", "linkedin", "resume",
   "experiencedPresence", "experiencedWorkHours", "fresherPresence", "fresherWorkHours",
   "experiencedPresenceDetails", "experiencedWorkHoursDetails", "fresherPresenceDetails", "fresherWorkHoursDetails",
@@ -72,6 +72,7 @@ export default function Home() {
   const hrEmailRef = useRef(null);
   const currentCTCRef = useRef(null);
   const expectedCTCRef = useRef(null);
+  const expectedStipendRef = useRef(null);
   const totalCareerExpRef = useRef(null);
   const experienceDomainRef = useRef(null);
   const formTypeRef = useRef(null);
@@ -115,6 +116,7 @@ export default function Home() {
     targetRole: targetRoleRef,
     currentCTC: currentCTCRef,
     expectedCTC: expectedCTCRef,
+    expectedStipend: expectedStipendRef,
     totalCareerExp: totalCareerExpRef,
     linkedin: linkedinRef,
     resume: resumeWrapRef,
@@ -224,6 +226,10 @@ export default function Home() {
       if (!resume?.name) errs.resume = "Master Resume (PDF) is required";
     }
 
+    if (stepId === "details") {
+      if (!expectedStipend?.trim()) errs.expectedStipend = "Expected Stipend is required";
+    }
+
     if (stepId === "professional") {
       if (!totalCareerExp?.trim()) errs.totalCareerExp = "Total Career Experience is required";
       if (!currentCTC?.trim()) errs.currentCTC = "Current CTC is required";
@@ -269,6 +275,10 @@ export default function Home() {
     else if (digits.length < 7 || digits.length > 15) errs.phone = "Enter a valid phone number (7-15 digits)";
 
     if (!targetRole.trim()) errs.targetRole = "Target Role is required";
+
+    if (type === "fresher") {
+      if (!expectedStipend?.trim()) errs.expectedStipend = "Expected Stipend is required";
+    }
 
     if (type === "experienced") {
       if (!reportingManager.managerName.trim()) errs.reportingManager = "Reporting Manager Name is required";
@@ -604,8 +614,11 @@ export default function Home() {
                             <FloatingInput
                               id="expectedStipend"
                               label="Expected Stipend (Monthly, ₹)"
+                              required
                               value={expectedStipend}
-                              onChange={(e) => setExpectedStipend(filterDecimalNumber(e.target.value))}
+                              onChange={(e) => { setExpectedStipend(filterDecimalNumber(e.target.value)); clearFieldError("expectedStipend"); }}
+                              inputRef={expectedStipendRef}
+                              error={fieldErrors.expectedStipend}
                               inputMode="decimal"
                             />
                           </div>
