@@ -85,7 +85,7 @@ export function getWizardSteps(type) {
 export const STEP_FIELD_MAP = {
   experience: ["formType"],
   personal: ["fullName", "email", "phone", "targetRole", "linkedin", "resume"],
-  details: [],
+  details: ["expectedStipend"],
   professional: ["currentCTC", "expectedCTC", "totalCareerExp"],
   references: [
     "reportingManager",
